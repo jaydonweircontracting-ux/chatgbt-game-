@@ -47,10 +47,58 @@ const starts=[[49,34],[52,34],[48,37],[54,38]];starts.forEach((p,i)=>state.peopl
 function makePerson(id,x,y){let first=names[Math.floor(random()*names.length)],last=surnames[Math.floor(random()*surnames.length)];return{id,name:first+' '+last,age:16+Math.floor(random()*18),gender:random()<.5?'Female':'Male',x,y,target:null,hunger:85+random()*15,energy:75+random()*25,warmth:80+random()*20,health:100,mood:55+random()*35,social:70+random()*30,relationships:{},socialCooldown:0,curiosity:random(),caution:random(),sociability:random(),memory:[],job:'Exploring',alive:true,color:random()<.5?'#d8b27c':'#8fb6a0',action:'Looking over the land'} }
 function log(message){state.events.unshift({day:state.day,text:message});state.events=state.events.slice(0,24)}
 function nearest(p,pred){let best=null,dist=1e9;for(let y=0;y<state.h;y++)for(let x=0;x<state.w;x++)if(pred(state.terrain[y][x],x,y)){let d=(p.x-x)**2+(p.y-y)**2;if(d<dist){dist=d;best={x,y}}}return best}
-function think(p){if(p.hunger<32){if(state.food>0){state.food--;p.hunger=Math.min(100,p.hunger+38);p.action='Eating gathered food';p.job='Gatherer';return}let berry=nearest(p,(t,x,y)=>t==='forest'&&hash(x+state.day,y)>0.82);if(berry){p.target=berry;p.action='Searching for food';p.job='Gatherer';return}}
-if(p.energy<25){p.energy=Math.min(100,p.energy+28);p.action='Resting';return}
-if(p.warmth<25){p.action='Seeking shelter from the cold';return}
-if(!p.target||random()<.12){let roll=random();if(roll<.48){p.target=nearest(p,(t,x,y)=>t==='forest');p.action='Inspecting the forest';p.job='Gatherer'}else if(roll<.72){p.target=nearest(p,(t,x,y)=>t==='stone');p.action='Examining stone';p.job='Forager'}else{p.target={x:Math.max(3,Math.min(state.w-4,p.x+(random()-.5)*18)),y:Math.max(3,Math.min(state.h-4,p.y+(random()-.5)*18))};p.action='Exploring unfamiliar ground';p.job='Explorer'}}}
+function think(p){
+  // Generate possible actions, score them, then commit to one goal.
+  // Critical survival needs always outrank curiosity and social activity.
+  const candidates=[];
+  const add=(kind,score,target,action,job)=>candidates.push({kind,score,target,action,job});
+  const hasForaging=p.memory.includes('Foraging')||p.memory.includes('Found edible plants');
+  const hungerUrgency=Math.max(0,(58-p.hunger)/58);
+  const coldUrgency=Math.max(0,(42-p.warmth)/42);
+  const tiredUrgency=Math.max(0,(38-p.energy)/38);
+
+  if(p.hunger<68){
+    if(state.food>0)add('eat',45+hungerUrgency*90,null,'Eating gathered food','Forager');
+    const plants=nearest(p,(t,x,y)=>t==='forest');
+    if(plants)add('forage',22+hungerUrgency*92+(hasForaging?9:0)-p.caution*3,plants,'Searching for edible plants','Forager');
+  }
+  if(p.energy<62)add('rest',18+tiredUrgency*88,null,'Resting and recovering energy','Resting');
+  if(p.warmth<42)add('warmth',20+coldUrgency*90,null,'Finding a warmer place','Survivor');
+
+  const forest=nearest(p,t=>t==='forest');
+  const stone=nearest(p,t=>t==='stone');
+  if(forest)add('inspect-plants',8+p.curiosity*18+(hasForaging?4:0),forest,'Inspecting plants and useful materials','Forager');
+  if(stone)add('inspect-stone',5+p.curiosity*16,stone,'Examining stone and its properties','Observer');
+  const roam={x:Math.max(3,Math.min(state.w-4,p.x+(random()-.5)*20)),y:Math.max(3,Math.min(state.h-4,p.y+(random()-.5)*20))};
+  add('explore',7+p.curiosity*24-p.caution*7,roam,'Exploring unfamiliar ground','Explorer');
+
+  // A committed goal gets a modest continuity bonus so people do not
+  // repeatedly change their minds while travelling.
+  for(const c of candidates)if(c.kind===p.goal)c.score+=12;
+  candidates.sort((a,b)=>b.score-a.score);
+  const chosen=candidates[0];
+  if(!chosen)return;
+  p.goal=chosen.kind;
+  p.target=chosen.target;
+  p.action=chosen.action;
+  p.job=chosen.job;
+  if(chosen.kind==='eat'){
+    const amount=Math.min(42,100-p.hunger);
+    state.food=Math.max(0,state.food-1);
+    p.hunger=Math.min(100,p.hunger+Math.max(30,amount));
+    p.target=null;
+    p.goal='eat';
+  }else if(chosen.kind==='rest'){
+    p.energy=Math.min(100,p.energy+24);
+    p.target=null;
+  }else if(chosen.kind==='warmth'){
+    // Daylight and calm weather gradually restore warmth; do not trap
+    // an agent in an impossible "find shelter" action.
+    if(state.temp>=15)p.warmth=Math.min(100,p.warmth+8);
+    else p.warmth=Math.min(100,p.warmth+2);
+    p.target=null;
+  }
+}
 function step(){state.minute+=10;if(state.minute>=1440){state.minute-=1440;state.day++;if(state.day%4===0&&state.food<80)state.food+=Math.max(0,Math.floor(state.people.length*.8));if(state.day%7===0){state.weather=['Clear','Cloudy','Rain','Wind'][Math.floor(random()*4)];state.temp=state.weather==='Rain'?12:state.weather==='Clear'?19:15}}
 for(const p of state.people){if(!p.alive)continue;p.social=Math.max(0,(p.social??70)-.035);if(p.socialCooldown>0)p.socialCooldown--;p.hunger=Math.max(0,p.hunger-.23);p.energy=Math.max(0,p.energy-.11);let hour=state.minute/60;p.warmth=Math.max(0,Math.min(100,p.warmth+(hour>20||hour<6?-.12:.035)+(p.action==='Resting'?.05:0)));if(p.hunger<12||p.warmth<8){p.health=Math.max(0,p.health-.22)}else p.health=Math.min(100,p.health+.015);if(p.health<=0){p.alive=false;log(p.name+' has died.');continue}
 if(!p.target||Math.hypot(p.x-p.target.x,p.y-p.target.y)<.45)think(p);if(p.target){let dx=p.target.x-p.x,dy=p.target.y-p.y,d=Math.hypot(dx,dy)||1;p.x+=dx/d*.12;p.y+=dy/d*.12}
