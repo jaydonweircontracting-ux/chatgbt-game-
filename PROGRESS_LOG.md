@@ -73,3 +73,9 @@ Append a new dated entry for every meaningful development session. Never rewrite
 - **Deployment:** Pending workflow.
 - **Known issues / limitations:** The year skip remains a coarse daily approximation. No proper reproduction, household, shelter, fire, farming or production systems exist yet. Visual presentation remains an early placeholder.
 - **Next action:** Verify CI results, then replace placeholder map/people presentation and build a genuine survival/resource loop before expanding civilization systems.
+
+
+### Regression-test correction — 2026-12-20
+
+- The first CI run exposed an over-strong aging test: it expected every person to survive a full year despite the prototype not yet having shelter/fire, while cold exposure can legitimately kill people in the current incomplete survival model.
+- Narrowed the test to verify exact elapsed-time aging over a ten-day skip, while keeping the no-invented-birth assertion. This does not excuse the missing shelter/fire systems; those remain planned work.
