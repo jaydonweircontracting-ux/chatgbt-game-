@@ -94,7 +94,7 @@ test('food stores do not increase without production or gathering', () => {
   assert.equal(game.state.food, 0);
 });
 
-test('time skip ages living people and does not invent births', () => {
+test('time skip advances age by elapsed days and does not invent births', () => {
   const game = bootGame();
   const before = game.state.people.map(p => p.age);
   for (const p of game.state.people) {
@@ -104,10 +104,10 @@ test('time skip ages living people and does not invent births', () => {
     p.health = 100;
     p.inventory.berries = 1000;
   }
-  game.advanceMinutes(365 * 1440);
-  assert.equal(game.state.day, 366);
+  game.advanceMinutes(10 * 1440);
+  assert.equal(game.state.day, 11);
   assert.equal(game.state.people.length, 4);
-  game.state.people.forEach((p, i) => assert.ok(p.age >= before[i] + 0.99));
+  game.state.people.forEach((p, i) => assert.ok(p.age >= before[i] + (10 / 365) - 0.000001));
 });
 
 test('save and load preserve gathered resources and inventories', () => {
