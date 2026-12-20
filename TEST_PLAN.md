@@ -11,7 +11,11 @@
 7. New world produces a different seed and terrain.
 8. Create person adds a selectable person.
 9. Needs remain finite and within 0–100; dead people disappear from active lists.
-10. No uncaught browser console errors.
+10. Save a world, create a new world, then load; seed, terrain, people, needs and chronicle should return to the saved state.
+11. Reload the browser and use Load world; the last autosaved state should restore and pause safely.
+12. Let nearby people spend time together; conversations should increase social need, build relationship values and share remembered knowledge.
+13. People with critical hunger, energy or warmth needs should not initiate conversations.
+14. No uncaught browser console errors.
 
 ## Automated tests to add before expanding systems
 
@@ -23,7 +27,9 @@
 - Food conservation: gathering, eating and storage changes are accounted for.
 - Entity ID uniqueness.
 - Fast-forward invariants and bounded execution time.
-- Save/load round-trip and schema migration.
+- Save/load round-trip, corrupted-save handling and schema migration.
+- Conversation cooldowns, relationship symmetry and knowledge sharing.
+- Social need decay and recovery without overriding critical survival priorities.
 - Renderer purity: drawing does not alter simulation state.
 
 ## Release gates
