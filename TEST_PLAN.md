@@ -39,3 +39,10 @@
 ## Release gates
 
 A feature is not complete because it appears on screen. It must work across relevant edge cases, survive time acceleration, interact correctly with other systems, be documented and pass its regression checks. Do not claim full completion when only a prototype or mock is present.
+
+19. Newly created people begin without known resource locations; they must explore to discover forests, stone and water.
+20. NPC perception records only terrain within its local radius and refreshes observations periodically.
+21. NPCs select forest and stone targets from their own known-place memory, not from hidden map-wide resources.
+22. Save/load preserves each person's known places and observation dates.
+23. During a conversation, a person can share a location the other person does not know; the receiver can then use it as a target.
+24. Repeated conversations do not duplicate the same known location without limit.
