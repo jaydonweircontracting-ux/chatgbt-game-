@@ -49,3 +49,8 @@ The long-term target includes readable 2D, isometric/2.5D and 3D views, a voxel-
 ## Non-goals for the first milestone
 
 Do not attempt full 3D, a complete technology tree, warfare, thousands of detailed agents, multiplayer or a massive editor before the core world loop is reliable. Build vertical slices and validate them.
+
+
+## First physical resource loop
+
+Forest and stone tiles seed finite, spatially located resource nodes. A person must first perceive a location, travel there, and reach the node before gathering. Plant nodes yield berries into that person's inventory and deplete when harvested; plants regrow gradually over simulation time. Stone nodes yield stone into personal inventory and deplete. Eating consumes carried berries before shared food stores. Resource quantities persist in saves. This is the first vertical slice toward actual ecology and crafting; it is not yet a full species-level plant simulation.
