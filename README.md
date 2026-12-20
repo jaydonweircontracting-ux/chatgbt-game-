@@ -31,4 +31,14 @@ This first slice is dependency-free. Open `index.html` in a modern browser or se
 - Presentation: 2D, isometric/2.5D and 3D renderers over shared world data.
 - Tools: World Studio, asset pipeline, inspectors, debugging and simulation controls.
 
+## Project tracking
+
+- [Current project status](PROJECT_STATUS.md)
+- [Master roadmap](ROADMAP.md)
+- [Append-only progress log](PROGRESS_LOG.md)
+- [Development workflow](DEVELOPMENT_WORKFLOW.md)
+- [Changelog](CHANGELOG.md)
+
+The progress log is the durable development history. Every meaningful session must update it and keep the status and roadmap aligned with verified implementation.
+
 See [GAME_DESIGN.md](GAME_DESIGN.md), [ARCHITECTURE.md](ARCHITECTURE.md), and [TEST_PLAN.md](TEST_PLAN.md).
