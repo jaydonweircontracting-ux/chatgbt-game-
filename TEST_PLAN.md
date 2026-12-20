@@ -46,3 +46,9 @@ A feature is not complete because it appears on screen. It must work across rele
 22. Save/load preserves each person's known places and observation dates.
 23. During a conversation, a person can share a location the other person does not know; the receiver can then use it as a target.
 24. Repeated conversations do not duplicate the same known location without limit.
+
+25. Forest tiles create finite berry nodes and stone tiles create finite stone nodes at world generation.
+26. NPCs can only harvest a resource node after travelling to its known tile; harvesting reduces that node's amount and increases personal inventory.
+27. Eating carried berries consumes one berry before shared food stores are used.
+28. Depleted berry nodes regrow over time, including during long skips, without exceeding their maximum amount.
+29. Save/load preserves resource-node quantities and each person's berry/stone inventory.
