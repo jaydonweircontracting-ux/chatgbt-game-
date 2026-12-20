@@ -111,9 +111,57 @@ for(let i=0;i<state.people.length;i++){const a=state.people[i];if(!a.alive||a.so
 function advanceMinutes(n){if(n<=1440){let steps=Math.max(1,Math.floor(n/10));for(let i=0;i<steps;i++)step()}else{fastForwardDays(Math.floor(n/1440))}renderAll()}
 function fastForwardDays(days){for(let d=0;d<days;d++){state.day++;state.minute=480;for(const r of state.resources){if(r.type==='plant'&&r.amount<r.max&&state.day-r.lastRegrowDay>=5){r.amount=Math.min(r.max,r.amount+1);r.lastRegrowDay=state.day}}for(const p of state.people){if(!p.alive)continue;p.age+=1/365;p.hunger=Math.max(0,p.hunger-5.5);p.energy=Math.min(100,p.energy+18);p.warmth=Math.max(0,Math.min(100,p.warmth+(state.weather==='Clear'?2:-3)));if(p.hunger<12||p.warmth<8)p.health=Math.max(0,p.health-4);else p.health=Math.min(100,p.health+1);if(p.health<=0){p.alive=false;log(p.name+' has died.');continue}if(p.hunger<65&&(p.inventory?.berries||0)>0){p.inventory.berries--;p.hunger=Math.min(100,p.hunger+35);p.action='Eating gathered berries'}else if(p.hunger<65&&state.food>0){state.food--;p.hunger=Math.min(100,p.hunger+35);p.action='Eating stored food'}else if(p.hunger<30){p.action='Hungry — searching for food'}else{p.action='Continuing daily activities'}}if(state.day%7===0){state.weather=['Clear','Cloudy','Rain','Wind'][Math.floor(random()*4)];state.temp=state.weather==='Rain'?12:state.weather==='Clear'?19:15}if(state.day%30===0)log('Another month passes in the valley.');} }
 function resize(){let r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0);draw()}
-function draw(){let W=canvas.clientWidth,H=canvas.clientHeight;if(!W||!H)return;ctx.clearRect(0,0,W,H);let cell=Math.min(W/state.w,H/state.h),ox=(W-cell*state.w)/2,oy=(H-cell*state.h)/2;for(let y=0;y<state.h;y++)for(let x=0;x<state.w;x++){let t=state.terrain[y][x],v=hash(x,y);ctx.fillStyle=t==='water'?(v>.5?'#477e91':'#3b7185'):t==='sand'?'#b4a171':t==='stone'?'#777e70':t==='forest'?(v>.5?'#31583a':'#3b6540'):(v>.5?'#62834d':'#6d8d55');ctx.fillRect(ox+x*cell,oy+y*cell,cell+.5,cell+.5);if(t==='forest'&&cell>5){ctx.fillStyle='#24472f';ctx.beginPath();ctx.arc(ox+(x+.5)*cell,oy+(y+.48)*cell,cell*.28,0,Math.PI*2);ctx.fill();ctx.fillStyle='#4f7846';ctx.beginPath();ctx.arc(ox+(x+.42)*cell,oy+(y+.4)*cell,cell*.2,0,Math.PI*2);ctx.fill()}}
-ctx.fillStyle='#d6e5b8';ctx.globalAlpha=.12;ctx.fillRect(ox,oy,cell*state.w,cell*state.h);ctx.globalAlpha=1;
-for(const p of state.people){if(!p.alive)continue;let px=ox+(p.x+.5)*cell,py=oy+(p.y+.5)*cell;ctx.fillStyle='#142018';ctx.beginPath();ctx.ellipse(px,py+cell*.17,cell*.34,cell*.17,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(px,py,Math.max(3,cell*.32),0,Math.PI*2);ctx.fill();if(p.id===state.selected){ctx.strokeStyle='#f1d28b';ctx.lineWidth=2;ctx.beginPath();ctx.arc(px,py,cell*.58+2,0,Math.PI*2);ctx.stroke()}}}
+function draw(){
+  const W=canvas.clientWidth,H=canvas.clientHeight;
+  if(!W||!H)return;
+  ctx.clearRect(0,0,W,H);
+  const cell=Math.min(W/state.w,H/state.h),ox=(W-cell*state.w)/2,oy=(H-cell*state.h)/2;
+  for(let y=0;y<state.h;y++)for(let x=0;x<state.w;x++){
+    const tile=state.terrain[y][x],v=hash(x,y),px=ox+x*cell,py=oy+y*cell;
+    if(tile==='water'){
+      ctx.fillStyle=v>.5?'#356f82':'#2e6377';ctx.fillRect(px,py,cell+.6,cell+.6);
+      if(v>.32){ctx.strokeStyle='#8eb9bb55';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(px+cell*.18,py+cell*.48);ctx.lineTo(px+cell*.72,py+cell*.48);ctx.stroke()}
+    }else if(tile==='sand'){
+      ctx.fillStyle=v>.5?'#b9a174':'#a99064';ctx.fillRect(px,py,cell+.6,cell+.6);
+      if(v>.72){ctx.fillStyle='#d8c28c';ctx.fillRect(px+cell*.25,py+cell*.3,1.2,1.2)}
+    }else if(tile==='stone'){
+      ctx.fillStyle=v>.5?'#737a70':'#656e67';ctx.fillRect(px,py,cell+.6,cell+.6);
+      if(cell>4){
+        ctx.fillStyle='#858b7e';ctx.beginPath();ctx.ellipse(px+cell*.48,py+cell*.48,cell*.34,cell*.25,0,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle='#555f59';ctx.beginPath();ctx.ellipse(px+cell*.35,py+cell*.57,cell*.19,cell*.14,0,0,Math.PI*2);ctx.fill();
+      }
+    }else if(tile==='forest'){
+      ctx.fillStyle=v>.5?'#496b42':'#3d603b';ctx.fillRect(px,py,cell+.6,cell+.6);
+      if(cell>4){
+        ctx.fillStyle='#493d2c';ctx.fillRect(px+cell*.43,py+cell*.47,cell*.14,cell*.38);
+        ctx.fillStyle=v>.5?'#254c32':'#2d5635';ctx.beginPath();ctx.ellipse(px+cell*.51,py+cell*.43,cell*.43,cell*.34,0,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle='#477447';ctx.beginPath();ctx.ellipse(px+cell*.39,py+cell*.34,cell*.24,cell*.22,0,0,Math.PI*2);ctx.fill();
+      }
+    }else{
+      ctx.fillStyle=v>.5?'#668b50':'#5d814b';ctx.fillRect(px,py,cell+.6,cell+.6);
+      if(v>.55){ctx.fillStyle='#9db56c88';ctx.fillRect(px+cell*.28,py+cell*.3,1,Math.max(2,cell*.25))}
+    }
+  }
+  // People are drawn as small readable figures rather than map-coloured dots.
+  for(const p of state.people){
+    if(!p.alive)continue;
+    const px=ox+(p.x+.5)*cell,py=oy+(p.y+.5)*cell;
+    ctx.fillStyle='#10181088';ctx.beginPath();ctx.ellipse(px,py+7,6,2.8,0,0,Math.PI*2);ctx.fill();
+    if(p.id===state.selected){
+      ctx.strokeStyle='#f1d28b';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(px,py+1,10,11,0,0,Math.PI*2);ctx.stroke();
+    }
+    ctx.fillStyle='#d8a477';ctx.fillRect(px-2,py-1,4,6);
+    ctx.fillStyle=p.color;ctx.fillRect(px-3.5,py+1,7,7);
+    ctx.fillStyle='#d8a477';ctx.fillRect(px-5,py+2,2,5);ctx.fillRect(px+3,py+2,2,5);
+    ctx.fillStyle='#46362d';ctx.fillRect(px-2.5,py-5,5,2);
+    ctx.fillStyle='#29251f';ctx.beginPath();ctx.arc(px,py-3,3.2,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#d8a477';ctx.beginPath();ctx.arc(px,py-3,2.5,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#332a23';ctx.fillRect(px-2.5,py+7,2,4);ctx.fillRect(px+.5,py+7,2,4);
+    if(p.id===state.selected){
+      ctx.fillStyle='#fff2c7';ctx.font='11px system-ui';ctx.textAlign='center';ctx.fillText(p.name,px,py-12);
+    }
+  }
+}
 function renderPeople(){let el=$('people');el.innerHTML='';for(const p of state.people){if(!p.alive)continue;let b=document.createElement('button');b.className='person'+(p.id===state.selected?' selected':'');b.innerHTML='<span><span class="dot" style="background:'+p.color+'"></span><b>'+escapeHtml(p.name)+'</b><small>'+p.job+' · '+p.age+' years</small></span><span class="muted">›</span>';b.onclick=()=>{state.selected=p.id;renderAll()};el.appendChild(b)}}
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderInspector(){let p=state.people.find(x=>x.id===state.selected&&x.alive);if(!p){$('inspector').textContent='No living person selected.';return}let bar=(n,v)=>'<div style="margin:8px 0"><div style="display:flex;justify-content:space-between"><span>'+n+'</span><b>'+Math.round(v)+'%</b></div><div class="meter"><i style="width:'+v+'%"></i></div></div>';$('inspector').innerHTML='<b>'+escapeHtml(p.name)+'</b><br><span class="muted">'+p.gender+' · '+p.age+' years old · '+p.job+'</span><p>'+escapeHtml(p.action)+'</p>'+bar('Hunger',p.hunger)+bar('Energy',p.energy)+bar('Warmth',p.warmth)+bar('Social',p.social??70)+bar('Health',p.health)+'<p><b>Inventory</b><br>Berries: '+(p.inventory?.berries||0)+' · Stone: '+(p.inventory?.stone||0)+'</p><p><b>Personality</b><br>Curiosity '+Math.round(p.curiosity*100)+'% · Caution '+Math.round(p.caution*100)+'%<br>Sociability '+Math.round(p.sociability*100)+'%</p><p><b>Known places</b><br>'+(p.knownPlaces?.length?p.knownPlaces.slice(-8).map(k=>escapeHtml(k.type)+' ('+k.x+', '+k.y+') · seen day '+k.lastSeenDay).join('<br>'):'No places discovered yet.')+'</p><b>Memories</b><br>'+(p.memory.length?p.memory.map(escapeHtml).join(', '):'No lasting memories yet.')}

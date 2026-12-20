@@ -24,7 +24,7 @@ class Element {
 
 const context = {
   setTransform() {}, clearRect() {}, fillRect() {}, beginPath() {}, arc() {},
-  ellipse() {}, fill() {}, stroke() {}
+  ellipse() {}, fill() {}, stroke() {}, moveTo() {}, lineTo() {}, fillText() {}
 };
 
 function bootGame() {
