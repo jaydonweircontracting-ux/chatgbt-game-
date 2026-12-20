@@ -15,7 +15,11 @@
 11. Reload the browser and use Load world; the last autosaved state should restore and pause safely.
 12. Let nearby people spend time together; conversations should increase social need, build relationship values and share remembered knowledge.
 13. People with critical hunger, energy or warmth needs should not initiate conversations.
-14. No uncaught browser console errors.
+14. NPCs should commit to a selected goal while travelling instead of rapidly switching between exploration targets.
+15. Curiosity should make exploration and inspection more likely, while low hunger, energy or warmth should take priority.
+16. People should only discover edible plants when they reach a forest search target; discovery should add food and a memory.
+17. After learning foraging, people should use that knowledge when food stores are low.
+18. No uncaught browser console errors.
 
 ## Automated tests to add before expanding systems
 
