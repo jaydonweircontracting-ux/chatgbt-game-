@@ -52,3 +52,10 @@ A feature is not complete because it appears on screen. It must work across rele
 27. Eating carried berries consumes one berry before shared food stores are used.
 28. Depleted berry nodes regrow over time, including during long skips, without exceeding their maximum amount.
 29. Save/load preserves resource-node quantities and each person's berry/stone inventory.
+
+30. New worlds begin with zero communal food; food stores may increase only through a real production or gathering action.
+31. Rest restores energy gradually over simulation ticks rather than instantly.
+32. Large time skips age living people by elapsed simulation time.
+33. Large time skips do not create births or discoveries without their required systems/actions.
+34. The same seed reproduces terrain and resource placement; a different seed changes actual terrain.
+35. Save/load preserves resource quantities and personal inventories.

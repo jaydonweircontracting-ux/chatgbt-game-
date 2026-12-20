@@ -37,6 +37,8 @@ jobs:
           print("HTML structure checks passed")
           PY
           node --check /tmp/game.js
+      - name: Run gameplay regression tests
+        run: node --test test/*.test.cjs
   build:
     runs-on: ubuntu-latest
     needs: test

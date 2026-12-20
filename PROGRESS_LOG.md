@@ -61,3 +61,15 @@ Append a new dated entry for every meaningful development session. Never rewrite
 - **Deployment:** Documentation-only; Pages deployment not required to read the GitHub source documents.
 - **Known issues / limitations:** Actual implementation status remains governed by `PROJECT_STATUS.md`, source inspection and tests. Each legacy repository still requires implementation-level verification before integration claims.
 - **Next action:** Continue with automated gameplay regression coverage, then advance the world foundation and NPC systems in dependency order.
+
+
+## 2026-12-20 — Repair survival accounting and add gameplay regression gate
+
+- **Goal:** Stop the prototype from faking progress and establish tests that exercise actual simulation behaviour.
+- **Implemented:** Removed passive communal food generation; eating now requires stored food or personal berries. Rest recovery is gradual. Removed unearned births and discoveries from the coarse year-skip path. Corrected age advancement during year skips. Added isolated simulation test hooks and Node built-in regression tests for deterministic seeds, seed variation, food accounting, aging, births and save/load.
+- **Files / commits:** `index.html`, `test/game.test.cjs`, `.github/workflows/pages.yml`, `TEST_PLAN.md`, `PROJECT_STATUS.md`, `CHANGELOG.md`; gameplay fixes commit `985f07fa96fd5f2479fd0674e6f6f071174f03e9`, test hook commit `32c1173cf33b37e03c728243070859df2f3f58c8`.
+- **Tests run:** Pending GitHub Actions execution of syntax validation and Node regression suite.
+- **Results:** Changes committed; tests have not yet been reported as passing.
+- **Deployment:** Pending workflow.
+- **Known issues / limitations:** The year skip remains a coarse daily approximation. No proper reproduction, household, shelter, fire, farming or production systems exist yet. Visual presentation remains an early placeholder.
+- **Next action:** Verify CI results, then replace placeholder map/people presentation and build a genuine survival/resource loop before expanding civilization systems.

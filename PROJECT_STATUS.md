@@ -19,11 +19,11 @@ The new repository is the master project. Keep the four existing game repositori
 |---|---|---|
 | Seeded top-down terrain | Implemented prototype | Terrain uses a world seed; needs stronger geography, hydrology, and seed regression tests. |
 | Autonomous people | Early prototype | Needs, traits, movement, goal scoring, perception, memories, and basic social interaction exist. |
-| Food / stone gathering | Early prototype | Finite spatial resource nodes and personal inventories have been added; validate actual gameplay and edge cases. |
+| Food / stone gathering | Early prototype | Finite spatial resource nodes and personal inventories exist; communal food no longer increases automatically. Production and storage systems are not yet implemented. |
 | Eating / survival | Early prototype | Hunger, warmth, energy, health, and food consumption exist; survival balancing remains incomplete. |
 | World chronicle / discoveries | Basic implementation | Event history and discovery counters exist; needs durable event taxonomy and history. |
 | Save / load | Browser prototype | Browser-local save and autosave exist; versioned schema, migrations, and corruption handling remain to be completed. |
-| Time acceleration | Prototype | Day/year skip controls exist; year skip is not yet a full-fidelity simulation of every system. |
+| Time acceleration | Prototype | Year skip now advances people’s age and no longer invents births or discoveries; it remains a coarse approximation, not a full-fidelity simulation. |
 | Automated checks | Initial CI | Workflow extracts inline JavaScript and runs `node --check`; gameplay regression tests are still needed. |
 | GitHub Pages | Previously successful; latest release pending verification | Confirm the latest workflow and live page before declaring a release deployed. |
 | Full ecology, settlements, player RPG, 3D, World Studio | Planned | Not yet implemented as complete systems. |
@@ -37,7 +37,7 @@ The new repository is the master project. Keep the four existing game repositori
 - [x] Basic exploration and local perception.
 - [x] Basic resource gathering and personal inventory implementation.
 - [x] Chronicle, discoveries, simulation controls, and browser-local persistence.
-- [ ] Add automated gameplay tests instead of relying only on syntax validation.
+- [x] Add initial automated gameplay regression tests for seeded worlds, food accounting, aging, births and persistence.
 - [ ] Verify resource gathering, eating, regrowth, and save/load in a real browser session.
 - [ ] Verify the latest Pages deployment against the exact commit on `main`.
 - [ ] Fix any regressions before starting the next major system.
