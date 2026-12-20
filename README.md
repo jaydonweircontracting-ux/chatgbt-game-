@@ -4,7 +4,7 @@ A persistent-world sandbox RPG and civilization simulation: nature, people, sett
 
 ## Current build
 
-The first browser-playable vertical slice is a seeded top-down world with terrain variation, autonomous people, basic needs, exploration, inspection, a chronicle, pause/speed controls, and day/year time skips. This is a foundation prototype, not a claim that the complete game is implemented.
+The first browser-playable vertical slice is a seeded top-down world with terrain variation, autonomous people, basic needs, exploration, inspection, a chronicle, pause/speed controls, day/year time skips, and browser-local autosave with manual save/load. This is a foundation prototype, not a claim that the complete game is implemented.
 
 ## Run locally
 
