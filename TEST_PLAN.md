@@ -1,0 +1,31 @@
+# Test Plan and Acceptance Criteria
+
+## Current prototype manual checks
+
+1. Load the page on desktop and mobile; canvas fits without horizontal overflow.
+2. Reload with the same default seed; initial terrain and starting people match.
+3. Select each person from the map and list; inspector matches the selected identity.
+4. Pause stops the clock; resume continues it.
+5. Speed cycles 1x, 4x and 16x.
+6. One-day and one-year skips complete without freezing the browser.
+7. New world produces a different seed and terrain.
+8. Create person adds a selectable person.
+9. Needs remain finite and within 0–100; dead people disappear from active lists.
+10. No uncaught browser console errors.
+
+## Automated tests to add before expanding systems
+
+- Seeded RNG reproducibility.
+- Terrain generation reproducibility and valid tile types.
+- Clock rollover and season progression.
+- Need decay, recovery and death boundaries.
+- Action preconditions and interruption priorities.
+- Food conservation: gathering, eating and storage changes are accounted for.
+- Entity ID uniqueness.
+- Fast-forward invariants and bounded execution time.
+- Save/load round-trip and schema migration.
+- Renderer purity: drawing does not alter simulation state.
+
+## Release gates
+
+A feature is not complete because it appears on screen. It must work across relevant edge cases, survive time acceleration, interact correctly with other systems, be documented and pass its regression checks. Do not claim full completion when only a prototype or mock is present.
