@@ -49,3 +49,15 @@ Append a new dated entry for every meaningful development session. Never rewrite
 - **Deployment:** Documentation-only commit; verify the latest Actions run before reporting a new release.
 - **Known issues / limitations:** The log is a documented workflow, not an automatic AI memory or a fully automated gameplay test suite. Each future session must append a new entry and update status / roadmap when evidence changes.
 - **Next action:** Add gameplay-level tests and make the world generation engine independently testable.
+
+
+## 2026-12-20 — Consolidate complete game vision and project architecture
+
+- **Goal:** Preserve the complete living-world game vision as the permanent blueprint for all related development.
+- **Implemented:** Expanded the master Game Design Document to cover the four project roles (The Long Run, Adventure, Hollowvale and NPC Behavior), planetary generation, ecology, NPC intelligence, learning and technology, settlements, families, economies, politics, history, player RPG, time simulation, World Studio, integration rules, risks, priorities and acceptance standards. Expanded the technical architecture with authoritative ownership, project boundaries, adapters, simulation levels, persistence and integration sequence.
+- **Files / commits:** `GAME_DESIGN.md` and `ARCHITECTURE.md`; commit `48341bf7e8446ad5e77ebb829098cb91242c6640`.
+- **Tests run:** Documentation-only change; no gameplay tests run.
+- **Results:** Blueprint and architecture committed to `main`. This records intended design and does not claim the described systems are implemented.
+- **Deployment:** Documentation-only; Pages deployment not required to read the GitHub source documents.
+- **Known issues / limitations:** Actual implementation status remains governed by `PROJECT_STATUS.md`, source inspection and tests. Each legacy repository still requires implementation-level verification before integration claims.
+- **Next action:** Continue with automated gameplay regression coverage, then advance the world foundation and NPC systems in dependency order.
