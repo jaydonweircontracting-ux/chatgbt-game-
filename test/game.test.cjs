@@ -107,7 +107,7 @@ test('time skip advances age by elapsed days and does not invent births', () => 
   game.advanceMinutes(10 * 1440);
   assert.equal(game.state.day, 11);
   assert.equal(game.state.people.length, 4);
-  game.state.people.forEach((p, i) => assert.ok(p.age >= before[i] + (10 / 365) - 0.000001));
+  game.state.people.forEach((p, i) => assert.ok(p.age >= before[i] + (10 / 360) - 0.000001));
 });
 
 test('save and load preserve gathered resources and inventories', () => {
