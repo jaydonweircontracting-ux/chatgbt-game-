@@ -107,7 +107,7 @@ test('time skip advances age by elapsed days and does not invent births', () => 
   game.advanceMinutes(10 * 1440);
   assert.equal(game.state.day, 11);
   assert.equal(game.state.people.length, 4);
-  game.state.people.forEach((p, i) => assert.ok(p.age >= before[i] + (10 / 365) - 0.000001));
+  game.state.people.forEach((p, i) => assert.ok(p.age >= before[i] + (10 / 360) - 0.000001));
 });
 
 test('save and load preserve gathered resources and inventories', () => {
@@ -122,4 +122,26 @@ test('save and load preserve gathered resources and inventories', () => {
   assert.equal(game.state.people[0].inventory.berries, 7);
   assert.equal(game.state.resources[0].amount, resourceAmount);
   assert.equal(game.state.paused, true);
+});
+
+
+test('calendar uses a consistent 360-day year with four 90-day seasons', () => {
+  const game = bootGame();
+  game.advanceMinutes(360 * 1440);
+  assert.equal(game.state.day, 361);
+  assert.equal(game.state.minute, 480);
+});
+
+test('live health diagnostics detect valid world invariants', () => {
+  const game = bootGame();
+  const checks = game.runDiagnostics();
+  assert.equal(checks.length, 5);
+  assert.ok(checks.every(check => check[1]), checks.filter(check => !check[1]).map(check => check[0]).join(', '));
+});
+
+test('health diagnostics detect invalid NPC need values', () => {
+  const game = bootGame();
+  game.state.people[0].hunger = 140;
+  const checks = game.runDiagnostics();
+  assert.equal(checks.find(check => check[0] === 'NPC needs')[1], false);
 });
