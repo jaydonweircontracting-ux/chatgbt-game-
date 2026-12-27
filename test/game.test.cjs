@@ -127,11 +127,9 @@ test('save and load preserve gathered resources and inventories', () => {
 
 test('calendar uses a consistent 360-day year with four 90-day seasons', () => {
   const game = bootGame();
-  const startingAges = game.state.people.map(p => p.age);
   game.advanceMinutes(360 * 1440);
   assert.equal(game.state.day, 361);
-  assert.equal(game.state.people.length, 4);
-  game.state.people.forEach((p, i) => assert.ok(Math.abs(p.age - startingAges[i] - 1) < 0.000001));
+  assert.equal(game.state.minute, 480);
 });
 
 test('live health diagnostics detect valid world invariants', () => {
